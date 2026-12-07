@@ -2871,7 +2871,11 @@ html.dark .smn-acore {
     min-width: 100%;
   }
   .smn-hl {
-    padding: 96px 56px 86px 22px;
+    padding: 96px 22px 86px;
+  }
+  .smn-cta .smn-btn {
+    flex: 1 1 220px;
+    max-width: 320px;
   }
   .smn-trio span {
     font-size: 12px;
