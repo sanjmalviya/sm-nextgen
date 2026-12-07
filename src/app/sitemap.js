@@ -1,24 +1,42 @@
-export default function sitemap() {
-  const baseUrl = "https://smnextgen.com"; 
+import { CAPABILITY_PILLARS } from "./lib/smnData";
 
-  const routes = [
-    { url: `${baseUrl}`, lastModified: new Date(), changeFrequency: 'weekly', priority: 1.0 },
-    { url: `${baseUrl}/how-we-work`, lastModified: new Date(), changeFrequency: 'monthly', priority: 0.9 },
-    { url: `${baseUrl}/services`, lastModified: new Date(), changeFrequency: 'monthly', priority: 0.9 },
-    { url: `${baseUrl}/industries`, lastModified: new Date(), changeFrequency: 'monthly', priority: 0.9 },
-    { url: `${baseUrl}/growth-os`, lastModified: new Date(), changeFrequency: 'weekly', priority: 0.9 },
-    { url: `${baseUrl}/case-studies`, lastModified: new Date(), changeFrequency: 'monthly', priority: 0.8 },
-    { url: `${baseUrl}/pricing`, lastModified: new Date(), changeFrequency: 'monthly', priority: 0.8 },
-    { url: `${baseUrl}/tools`, lastModified: new Date(), changeFrequency: 'monthly', priority: 0.8 },
-    { url: `${baseUrl}/about`, lastModified: new Date(), changeFrequency: 'yearly', priority: 0.7 },
-    { url: `${baseUrl}/contact`, lastModified: new Date(), changeFrequency: 'yearly', priority: 0.7 },
-    { url: `${baseUrl}/blogs`, lastModified: new Date(), changeFrequency: 'weekly', priority: 0.7 },
-    { url: `${baseUrl}/privacy-policy`, lastModified: new Date(), changeFrequency: 'yearly', priority: 0.4 },
-    { url: `${baseUrl}/terms-and-conditions`, lastModified: new Date(), changeFrequency: 'yearly', priority: 0.4 },
-    { url: `${baseUrl}/refund-policy`, lastModified: new Date(), changeFrequency: 'yearly', priority: 0.4 },
-    { url: `${baseUrl}/cookie-policy`, lastModified: new Date(), changeFrequency: 'yearly', priority: 0.4 },
-    { url: `${baseUrl}/data-deletion`, lastModified: new Date(), changeFrequency: 'yearly', priority: 0.4 },
+export default function sitemap() {
+  const baseUrl = "https://www.smnextgen.com";
+
+  const staticRoutes = [
+    "",
+    "/capabilities",
+    "/how-we-grow",
+    "/how-we-grow/process",
+    "/how-we-grow/growth-diagnostic",
+    "/how-we-grow/engagements",
+    "/industries",
+    "/our-work",
+    "/company/about",
+    "/company/team",
+    "/company/philosophy",
+    "/growth-os",
+    "/insights",
+    "/tools",
+    "/contact",
+    "/services",
+    "/how-we-work",
+    "/about",
+    "/case-studies",
+    "/blogs",
+    "/privacy-policy",
+    "/terms-and-conditions",
+    "/cookie-policy",
+    "/refund-policy",
+    "/data-deletion",
   ];
 
-  return routes;
+  const capabilityRoutes = CAPABILITY_PILLARS.map((c) => `/capabilities/${c.slug}`);
+
+  return [...staticRoutes, ...capabilityRoutes].map((route) => ({
+    url: `${baseUrl}${route}`,
+    lastModified: new Date(),
+    changeFrequency: route === "" || route === "/growth-os" ? "weekly" : "monthly",
+    priority: route === "" ? 1.0 : route.startsWith("/capabilities") ? 0.9 : 0.8,
+  }));
 }

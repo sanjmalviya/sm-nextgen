@@ -680,37 +680,11 @@ export default function GrowthOSClient() {
 
     // Default: Public Product Overview & Interactive Free Audit (Product Layer B)
     return (
-      <div className="dark min-h-screen w-full bg-slate-950 text-slate-100 font-sans selection:bg-[#0097B2] selection:text-white">
+      <div className="min-h-screen w-full selection:bg-[#0097B2] selection:text-white">
         {ToastNotification}
-        
-        {/* Top Product Bar */}
-        <header className="sticky top-0 z-50 bg-slate-900/90 backdrop-blur-md border-b border-slate-800 px-4 sm:px-8 py-3 flex items-center justify-between">
-          <Link href="/" className="flex items-center gap-2 text-xs font-semibold text-slate-300 hover:text-white transition">
-            <ArrowLeft className="w-3.5 h-3.5 text-[#0097B2]" />
-            <span>Return to SM NextGen Corporate</span>
-          </Link>
-
-          <div className="flex items-center gap-3">
-            <button
-              onClick={handleLaunchDemo}
-              className="px-3.5 py-1.5 rounded-xl bg-amber-500/10 hover:bg-amber-500/20 border border-amber-500/30 text-amber-300 text-xs font-bold transition flex items-center gap-1.5 cursor-pointer hover:scale-105 active:scale-95"
-            >
-              <Sparkles className="w-3.5 h-3.5 text-amber-400" />
-              <span>1-Click Live Demo</span>
-            </button>
-
-            <button
-              onClick={() => setViewMode("auth")}
-              className="px-4 py-1.5 rounded-xl bg-[#0097B2] hover:bg-[#007a91] text-white text-xs font-bold transition flex items-center gap-1.5 cursor-pointer shadow-md hover:scale-105 active:scale-95"
-            >
-              <Lock className="w-3.5 h-3.5" />
-              <span>Sign In / Launch App</span>
-            </button>
-          </div>
-        </header>
 
         <PublicLanding
-          onOpenAuth={() => setViewMode("auth")}
+          onOpenAuth={(mode = "login") => setViewMode("auth")}
           onLaunchDemo={handleLaunchDemo}
         />
       </div>

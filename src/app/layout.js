@@ -1,23 +1,42 @@
 import "./globals.css";
-import SmoothScroll from "./components/SmoothScroll";
+import "./smn-design.css";
 import AppLayoutWrapper from "./components/AppLayoutWrapper";
 
 export const metadata = {
-  title: "SM NextGen | Business Growth Partner | Strategy, Marketing & Technology",
-  description: "SM NextGen helps businesses build sustainable growth through strategy, marketing, technology, AI and automation.",
-  metadataBase: new URL('https://smnextgen.com'),
+  title: "SM NextGen | Business Growth Partner – Strategy, Marketing & Technology",
+  description:
+    "SM NextGen is your complete business growth partner, connecting business strategy, marketing, branding, technology, AI and automation to help businesses grow.",
+  metadataBase: new URL("https://www.smnextgen.com"),
+  openGraph: {
+    title: "SM NextGen — Your Complete Business Growth Partner",
+    description:
+      "Build stronger brands. Create smarter systems. Grow better businesses.",
+    url: "https://www.smnextgen.com",
+    siteName: "SM NextGen",
+  },
 };
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en">
+    <html lang="en" suppressHydrationWarning>
       <head>
-        {/* Google Fonts */}
+        {/* Sync initial theme cleanly before hydration */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `(function(){try{var t=localStorage.getItem("smn-theme")||localStorage.getItem("theme");if(t!=="dark"&&t!=="light"){t=window.matchMedia("(prefers-color-scheme:dark)").matches?"dark":"light";}document.documentElement.setAttribute("data-theme",t);if(t==="dark")document.documentElement.classList.add("dark");else document.documentElement.classList.remove("dark");}catch(e){}})();`,
+          }}
+        />
+        {/* Google Fonts: Poppins 400/500/600/700 */}
         <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
-        <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&family=Montserrat:wght@400;500;600&family=Inter:wght@300;400;500&display=swap" rel="stylesheet" />
-        {/* FontAwesome Icons */}
-        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+        <link
+          rel="preconnect"
+          href="https://fonts.gstatic.com"
+          crossOrigin="anonymous"
+        />
+        <link
+          href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap"
+          rel="stylesheet"
+        />
         {/* Structured Data: Organization & LocalBusiness */}
         <script
           type="application/ld+json"
@@ -27,60 +46,48 @@ export default function RootLayout({ children }) {
               "@graph": [
                 {
                   "@type": "Organization",
-                  "@id": "https://smnextgen.com/#organization",
-                  "name": "SM NextGen",
-                  "url": "https://smnextgen.com",
-                  "logo": "https://smnextgen.com/images/logo.png",
-                  "description": "Your Complete Business Growth Partner. Strategy, marketing, technology, AI, automation, and closed-loop revenue attribution.",
-                  "contactPoint": {
-                    "@type": "ContactPoint",
-                    "telephone": "+91-70735-38077",
-                    "contactType": "sales",
-                    "areaServed": "IN"
-                  }
+                  "@id": "https://www.smnextgen.com/#organization",
+                  name: "SM NextGen",
+                  url: "https://www.smnextgen.com",
+                  logo: "https://www.smnextgen.com/images/logo.png",
+                  email: "info@smnextgen.com",
+                  telephone: "+917073538077",
+                  description:
+                    "Your Complete Business Growth Partner. Build stronger brands. Create smarter systems. Grow better businesses.",
+                  sameAs: [
+                    "https://www.linkedin.com/company/109211431",
+                    "https://www.instagram.com/smnextgen/",
+                    "https://www.youtube.com/@smnextgen",
+                  ],
                 },
                 {
                   "@type": "LocalBusiness",
-                  "@id": "https://smnextgen.com/#localbusiness",
-                  "name": "SM NextGen",
-                  "image": "https://smnextgen.com/images/logo.png",
-                  "telephone": "+91 70735 38077",
-                  "email": "info@smnextgen.com",
-                  "url": "https://smnextgen.com",
-                  "priceRange": "$$",
-                  "address": {
+                  "@id": "https://www.smnextgen.com/#localbusiness",
+                  name: "SM NextGen",
+                  image: "https://www.smnextgen.com/images/logo.png",
+                  telephone: "+91 70735 38077",
+                  email: "info@smnextgen.com",
+                  url: "https://www.smnextgen.com",
+                  address: {
                     "@type": "PostalAddress",
-                    "streetAddress": "HPPQ+Q5V, Sunderwas, Ganapati Nagar",
-                    "addressLocality": "Udaipur",
-                    "addressRegion": "Rajasthan",
-                    "postalCode": "313001",
-                    "addressCountry": "IN"
+                    addressLocality: "Udaipur",
+                    addressRegion: "Rajasthan",
+                    addressCountry: "IN",
                   },
-                  "geo": {
-                    "@type": "GeoCoordinates",
-                    "latitude": 24.5869516,
-                    "longitude": 73.7379416
-                  }
-                }
-              ]
-            })
+                },
+              ],
+            }),
           }}
         />
       </head>
-      <body className="bg-[#F8FAFC] dark:bg-[#0B2545] font-body text-[#0B2545] dark:text-[#E6EEF2] selection:bg-[#0097B2] selection:text-white transition-colors duration-300 antialiased overflow-x-hidden">
-        
-        {/* Buttery Smooth Inertial Scroll Provider */}
-        <SmoothScroll>
-          <AppLayoutWrapper>
-            {children}
-          </AppLayoutWrapper>
-        </SmoothScroll>
+      <body className="smn-site antialiased overflow-x-clip">
+        <AppLayoutWrapper>{children}</AppLayoutWrapper>
 
         {/* Metricool Tracking Pixel */}
-        <img 
-          src="https://tracker.metricool.com/c3po.jpg?hash=60d0bd7bcdaa5c5717c3be93f2864e9f" 
-          alt="Metricool Tracking" 
-          style={{ display: 'none' }} 
+        <img
+          src="https://tracker.metricool.com/c3po.jpg?hash=60d0bd7bcdaa5c5717c3be93f2864e9f"
+          alt=""
+          style={{ display: "none" }}
         />
       </body>
     </html>

@@ -1,60 +1,67 @@
-import Link from "next/link";
-import { ArrowLeft, Cookie, ShieldCheck } from "lucide-react";
+import { FinalCTA, PageHero, Section } from "../components/smn/SmnPrimitives";
 
 export const metadata = {
   title: "Cookie Policy | SM NextGen",
-  description: "Learn how SM NextGen uses essential and analytics cookies to optimize web performance and user experience.",
+  description:
+    "Learn how SM NextGen uses essential and preference storage for theme modes and authenticated Growth OS sessions.",
   alternates: {
-    canonical: "https://smnextgen.com/cookie-policy",
+    canonical: "https://www.smnextgen.com/cookie-policy",
   },
 };
 
 export default function CookiePolicyPage() {
   return (
-    <main className="relative w-full z-10 min-h-screen pt-36 pb-24 px-4 sm:px-6 lg:px-8 bg-[#F8FAFC] dark:bg-[#071A30] text-[#0B2545] dark:text-[#E6EEF2] font-body transition-colors duration-300">
-      <div className="max-w-4xl mx-auto space-y-10">
-        <div>
-          <Link href="/legal" className="inline-flex items-center gap-2 text-xs font-semibold text-[#0097B2] hover:underline mb-6">
-            <ArrowLeft className="w-3.5 h-3.5" />
-            <span>Back to Legal Hub</span>
-          </Link>
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#0097B2]/10 border border-[#0097B2]/20 text-[#0097B2] text-xs font-bold uppercase tracking-wider mb-3">
-            <Cookie className="w-3.5 h-3.5" />
-            <span>Browser Preferences</span>
-          </div>
-          <h1 className="text-3xl sm:text-5xl font-extrabold font-heading text-[#0B2545] dark:text-white tracking-tight">
-            Cookie Policy
-          </h1>
-          <p className="text-xs text-gray-500 dark:text-gray-400 mt-2">
-            Last Updated: 21 October 2026
-          </p>
-        </div>
+    <main id="main" className="relative z-[1]">
+      <PageHero
+        breadcrumbs={[{ label: "Legal", href: "/legal" }, { label: "Cookie Policy" }]}
+        eyebrow="Browser Preferences"
+        title="Cookie Policy"
+        lead="Last Updated: 21 October 2026 | Essential session tokens and theme preference storage."
+      />
 
-        <div className="bg-white dark:bg-[#0B2545] p-8 sm:p-12 rounded-3xl border border-[#0B2545]/10 dark:border-white/10 shadow-sm space-y-6 text-sm sm:text-base leading-relaxed text-[#0B2545]/80 dark:text-[#E6EEF2]/80">
-          <section className="space-y-3">
-            <h2 className="text-xl font-bold font-heading text-[#0B2545] dark:text-white">1. What Are Cookies?</h2>
+      <Section>
+        <div
+          className="smn-glass max-w-4xl mx-auto p-8 sm:p-12 text-left space-y-6 text-sm sm:text-base leading-relaxed"
+          style={{ color: "var(--muted)" }}
+        >
+          <section className="space-y-2">
+            <h2 className="text-xl font-semibold" style={{ color: "var(--text)" }}>
+              1. What Are Cookies?
+            </h2>
             <p>
-              Cookies are small text files stored on your device that enable websites to remember your preferences (such as light/dark mode selection) and provide essential operational security.
+              Cookies and local browser storage allow websites to remember your visual preferences (such as light/dark mode) and maintain secure Growth OS workspace sessions.
             </p>
           </section>
 
-          <section className="space-y-3">
-            <h2 className="text-xl font-bold font-heading text-[#0B2545] dark:text-white">2. Cookies We Use</h2>
-            <ul className="list-disc list-inside space-y-2 pl-2">
-              <li><strong>Essential Cookies:</strong> Session tokens to maintain authenticated state within Growth OS.</li>
-              <li><strong>Preference Cookies:</strong> Storing light/dark theme choices and selected currency (USD / INR).</li>
-              <li><strong>Analytics Telemetry:</strong> Privacy-conscious interaction data via Metricool to measure web traffic without harvesting personal identities.</li>
+          <section className="space-y-2">
+            <h2 className="text-xl font-semibold" style={{ color: "var(--text)" }}>
+              2. Categories Used
+            </h2>
+            <ul className="list-disc list-inside space-y-1.5 pl-2">
+              <li>
+                <b>Essential Session Tokens:</b> Maintain signed-in authentication inside Growth OS.
+              </li>
+              <li>
+                <b>Preference Storage:</b> Remember light/dark theme settings.
+              </li>
+              <li>
+                <b>Privacy-Conscious Analytics:</b> Measure aggregate traffic patterns without selling personal identity.
+              </li>
             </ul>
           </section>
 
-          <section className="space-y-3">
-            <h2 className="text-xl font-bold font-heading text-[#0B2545] dark:text-white">3. Managing Cookies</h2>
+          <section className="space-y-2">
+            <h2 className="text-xl font-semibold" style={{ color: "var(--text)" }}>
+              3. Managing Preferences
+            </h2>
             <p>
-              You can control or disable cookies via your browser settings. Disabling essential cookies may impact your ability to remain logged into the Growth OS application.
+              You can clear or restrict cookies anytime in your browser settings. Restricting essential session cookies may sign you out of authenticated Growth OS workspaces.
             </p>
           </section>
         </div>
-      </div>
+      </Section>
+
+      <FinalCTA />
     </main>
   );
 }
