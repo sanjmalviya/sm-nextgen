@@ -9,11 +9,11 @@ const DECK_CARDS = [
     titleBar: "strategy",
     heading: "Strategy & Positioning",
     content: (
-      <div className="smn-pl">
-        <b>Research</b>
-        <b>Positioning</b>
-        <b>Go-to-market</b>
-        <b>Roadmap</b>
+      <div className="smn-pl smn-pl-live">
+        <b style={{ "--i": 0 }}>Research</b>
+        <b style={{ "--i": 1 }}>Positioning</b>
+        <b style={{ "--i": 2 }}>Go-to-market</b>
+        <b style={{ "--i": 3 }}>Roadmap</b>
       </div>
     ),
   },
@@ -22,13 +22,13 @@ const DECK_CARDS = [
     titleBar: "marketing · sample",
     heading: "Marketing & Demand",
     content: (
-      <div className="smn-bars">
-        <i style={{ height: "30%" }} />
-        <i style={{ height: "48%" }} />
-        <i style={{ height: "40%" }} />
-        <i style={{ height: "68%" }} />
-        <i style={{ height: "60%" }} />
-        <i style={{ height: "88%" }} />
+      <div className="smn-bars smn-bars-live">
+        <i style={{ "--i": 0, height: "34%" }} />
+        <i style={{ "--i": 1, height: "50%" }} />
+        <i style={{ "--i": 2, height: "42%" }} />
+        <i style={{ "--i": 3, height: "68%" }} />
+        <i style={{ "--i": 4, height: "60%" }} />
+        <i style={{ "--i": 5, height: "90%" }} />
       </div>
     ),
   },
@@ -37,11 +37,11 @@ const DECK_CARDS = [
     titleBar: "conversion · sample",
     heading: "Conversion",
     content: (
-      <div className="smn-fun">
-        <i data-l="Visitors" style={{ width: "100%" }} />
-        <i data-l="Enquiries" style={{ width: "72%" }} />
-        <i data-l="Conversations" style={{ width: "48%" }} />
-        <i data-l="Customers" style={{ width: "30%" }} />
+      <div className="smn-fun smn-fun-live">
+        <i data-l="Visitors" style={{ "--i": 0, width: "100%" }} />
+        <i data-l="Enquiries" style={{ "--i": 1, width: "74%" }} />
+        <i data-l="Conversations" style={{ "--i": 2, width: "50%" }} />
+        <i data-l="Customers" style={{ "--i": 3, width: "32%" }} />
       </div>
     ),
   },
@@ -52,23 +52,65 @@ const DECK_CARDS = [
     content: (
       <svg className="smn-spark" viewBox="0 0 300 96" preserveAspectRatio="none">
         <path
+          className="smn-ar"
+          d="M0 80C40 70 60 50 100 56S170 30 210 34 270 12 300 8V96H0z"
+          style={{ fill: "var(--chip)" }}
+        />
+        <path
+          className="smn-ln"
+          pathLength="100"
           d="M0 80C40 70 60 50 100 56S170 30 210 34 270 12 300 8"
           fill="none"
           style={{ stroke: "var(--teal)" }}
           strokeWidth="3"
           strokeLinecap="round"
         />
-        <path
-          d="M0 80C40 70 60 50 100 56S170 30 210 34 270 12 300 8V96H0z"
-          style={{ fill: "var(--chip)" }}
-        />
+        <circle cx="294" cy="9" r="4" className="smn-dm hot" />
+        <circle cx="294" cy="9" r="4" className="smn-pg" />
       </svg>
     ),
   },
 ];
 
-const DESKTOP_LAYOUT = { x: [-330, -110, 110, 330], y: [20, 70, 20, 70], r: [-5, -1.5, 2, 5] };
-const MOBILE_LAYOUT = { x: [-14, 14, -14, 14], y: [0, 66, 132, 198], r: [-2, 1.5, -1.5, 2] };
+function computeCardLayout(vw) {
+  if (vw >= 1160) {
+    // Wide desktop: 4 cards across cleanly with 18px breathing gap & zero overlap
+    return {
+      mode: "desktop",
+      cw: 266,
+      x: [-426, -142, 142, 426],
+      y: [6, 26, 6, 26],
+      r: [-1.5, 1, -1, 1.5],
+      stageHeight: 310,
+      ds: 1.24,
+    };
+  }
+  if (vw >= 700) {
+    // Tablet / Laptop: balanced 2x2 bento grid spread with zero overlap
+    const cw = Math.min(310, Math.floor((vw - 92) / 2));
+    const hx = Math.round(cw / 2 + 12);
+    return {
+      mode: "tablet",
+      cw,
+      x: [-hx, hx, -hx, hx],
+      y: [0, 0, 232, 232],
+      r: [-1.2, 1.2, 1.2, -1.2],
+      stageHeight: 472,
+      ds: 1.08,
+    };
+  }
+  // Mobile: full-width vertical non-overlapping cascade (cards max ~182px)
+  const cw = Math.min(338, Math.max(260, vw - 44));
+  return {
+    mode: "mobile",
+    cw,
+    x: [0, 0, 0, 0],
+    y: [0, 178, 348, 550],
+    r: [0, 0, 0, 0],
+    stageHeight: 720,
+    ds: 1,
+  };
+}
 
 export default function StackedWindowsSection() {
   const stackRef = useRef(null);
@@ -76,7 +118,7 @@ export default function StackedWindowsSection() {
   const [ord, setOrd] = useState([0, 1, 2, 3]);
   const [flippingIdx, setFlippingIdx] = useState(-1);
   const [fanned, setFanned] = useState(false);
-  const [isMobile, setIsMobile] = useState(false);
+  const [layout, setLayout] = useState(() => computeCardLayout(1280));
 
   const curPRef = useRef(0);
   const tgtPRef = useRef(0);
@@ -94,12 +136,8 @@ export default function StackedWindowsSection() {
     let rafId = 0;
 
     const lay = () => {
-      const m = window.innerWidth < 700;
-      setIsMobile(m);
-      s.style.setProperty(
-        "--k",
-        m ? "1" : Math.min(1, (window.innerWidth - 48) / 1120).toFixed(3)
-      );
+      setLayout(computeCardLayout(window.innerWidth));
+      s.style.setProperty("--k", "1");
     };
 
     const step = () => {
@@ -209,6 +247,11 @@ export default function StackedWindowsSection() {
           <div
             ref={stageRef}
             className={`smn-stage ${fanned ? "fan" : ""}`}
+            style={{
+              height: `${layout.stageHeight}px`,
+              "--cw": `${layout.cw}px`,
+              "--ds": layout.ds,
+            }}
             tabIndex={0}
             aria-label="Growth cards. Use arrow keys or click to change the top card."
             onKeyDown={(e) => {
@@ -236,39 +279,36 @@ export default function StackedWindowsSection() {
               pointerStartXRef.current = null;
             }}
           >
-            {DECK_CARDS.map((card, i) => {
-              const layout = isMobile ? MOBILE_LAYOUT : DESKTOP_LAYOUT;
-              return (
+            {DECK_CARDS.map((card, i) => (
+              <div
+                key={card.id}
+                className="smn-win"
+                style={{
+                  "--i": i,
+                  "--x": layout.x[i],
+                  "--y": layout.y[i],
+                  "--r": layout.r[i],
+                  "--z": 10 - ord[i],
+                }}
+                onClick={() => bring(i)}
+              >
                 <div
-                  key={card.id}
-                  className="smn-win"
-                  style={{
-                    "--i": i,
-                    "--x": layout.x[i],
-                    "--y": layout.y[i],
-                    "--r": layout.r[i],
-                    "--z": 10 - ord[i],
-                  }}
-                  onClick={() => bring(i)}
+                  className={`smn-wi smn-glass ${flippingIdx === i ? "fl" : ""}`}
+                  style={{ "--o": ord[i] }}
                 >
-                  <div
-                    className={`smn-wi smn-glass ${flippingIdx === i ? "fl" : ""}`}
-                    style={{ "--o": ord[i] }}
-                  >
-                    <div className="smn-tb">
-                      <i />
-                      <i />
-                      <i />
-                      <span>{card.titleBar}</span>
-                    </div>
-                    <div className="smn-wb">
-                      <h3>{card.heading}</h3>
-                      {card.content}
-                    </div>
+                  <div className="smn-tb">
+                    <i />
+                    <i />
+                    <i />
+                    <span>{card.titleBar}</span>
+                  </div>
+                  <div className="smn-wb">
+                    <h3>{card.heading}</h3>
+                    {card.content}
                   </div>
                 </div>
-              );
-            })}
+              </div>
+            ))}
           </div>
 
           <div className="smn-dk">

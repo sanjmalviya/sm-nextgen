@@ -122,7 +122,7 @@ export default function PublicLanding({ onOpenAuth, onLaunchDemo }) {
           ]}
           eyebrow="Separate Software Product · v1.0"
           title="Smarter Business Growth Starts With Better Systems."
-          lead="SM NextGen Growth OS is our evolving SaaS platform designed to help businesses understand local growth opportunities, organize profile workflows, and act clearly—starting with Google Business Profile Growth."
+          lead="SM NextGen Growth OS is our evolving SaaS platform designed to help businesses understand local growth opportunities, organize profile workflows, and act clearly, starting with Google Business Profile Growth."
           actions={
             <>
               <button

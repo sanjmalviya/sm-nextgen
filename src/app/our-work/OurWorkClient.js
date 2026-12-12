@@ -27,7 +27,7 @@ export default function OurWorkClient() {
         breadcrumbs={[{ label: "Our Work" }]}
         eyebrow="Our Work"
         title="Real Business Challenges. Thoughtful Strategies."
-        lead="Genuine client work alongside clearly labelled concept architectures—without inflated vanity metrics."
+        lead="Genuine client engagements alongside clearly labelled concept work, with zero inflated claims."
         actions={
           <>
             <PillButton href="/contact" variant="primary">
@@ -119,7 +119,7 @@ export default function OurWorkClient() {
         </div>
 
         <p className="smn-stmt smn-rv">
-          Good work is measured by the problem solved—not inflated vanity numbers.
+          Good work is measured by the problem solved, not inflated vanity numbers.
         </p>
       </Section>
 

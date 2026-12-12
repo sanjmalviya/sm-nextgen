@@ -963,7 +963,7 @@ export const GROWTH_ENGAGEMENTS = [
     shortDesc:
       "Focused execution sprint for high-impact upgrades like websites, funnels, or AI/CRM automation.",
     scope:
-      "Defined deliverables around a specific bottleneck—such as website conversion, landing funnels, or WhatsApp CRM workflows.",
+      "Defined deliverables around a specific bottleneck, such as website conversion, landing funnels, or WhatsApp CRM workflows.",
     suitability:
       "Teams with a clear problem to solve who want disciplined execution around agreed milestones.",
     responsibilities:
@@ -1058,7 +1058,7 @@ export const PHILOSOPHY_PRINCIPLES = [
   {
     num: "06",
     title: "Responsible technology adoption",
-    desc: "AI and automation are applied where they genuinely save time and improve customer responsiveness—never as empty buzzwords.",
+    desc: "AI and automation are applied where they genuinely save time and improve customer responsiveness, never as empty buzzwords.",
     iconKey: "bolt",
   },
   {
@@ -1070,7 +1070,7 @@ export const PHILOSOPHY_PRINCIPLES = [
   {
     num: "08",
     title: "Privacy and customer data ownership",
-    desc: "Clients own their domains, accounts, analytics, and customer data—handled with strict confidentiality.",
+    desc: "Clients own their domains, accounts, analytics, and customer data, handled with strict confidentiality.",
     iconKey: "shield",
   },
   {

@@ -63,13 +63,13 @@ export function ContactFormClient() {
     setStatus(
       win
         ? "WhatsApp opened with your message ready to send."
-        : "Popup blocked — use the Email button or direct WhatsApp link above."
+        : "Popup blocked. Please use the Email button or direct WhatsApp link below."
     );
   };
 
   const handleMailSubmit = () => {
     if (!validate()) return;
-    const subject = encodeURIComponent("SM NextGen — Growth Conversation Request");
+    const subject = encodeURIComponent("SM NextGen - Growth Conversation Request");
     const body = encodeURIComponent(buildMessage());
     window.location.href = `mailto:${BRAND.email}?subject=${subject}&body=${body}`;
     setStatus("Your email app opened with your message ready to send.");
@@ -81,42 +81,12 @@ export function ContactFormClient() {
         breadcrumbs={[{ label: "Let's Talk" }]}
         eyebrow="Let's Talk"
         title="Start a Growth Conversation."
-        lead="Share your goals briefly—no generic packages, no pushy sales scripts."
+        lead="Tell us about your business goals and what feels stuck. We will map the clearest next steps together."
       />
 
-      {/* Verified Direct Contact Cards */}
       <Section>
-        <div className="smn-g3">
-          <GlassCard
-            iconKey="mail"
-            title="Email"
-            description={BRAND.email}
-            href={`mailto:${BRAND.email}`}
-            moreText="Send email →"
-          />
-          <GlassCard
-            iconKey="phone"
-            title="Phone"
-            description={BRAND.phone}
-            href={BRAND.phoneHref}
-            moreText="Call directly →"
-          />
-          <GlassCard
-            iconKey="chat"
-            title="WhatsApp"
-            description="Message us directly on WhatsApp"
-            href={BRAND.whatsappUrl}
-            moreText="Open WhatsApp →"
-          />
-          <GlassCard
-            iconKey="pin"
-            title="Location"
-            description={BRAND.location}
-          />
-        </div>
-
-        {/* Short, Clean Contact Form */}
-        <div className="smn-final smn-glass smn-rv max-w-3xl mx-auto" style={{ marginTop: 32 }}>
+        {/* Short, Clean Contact Form First (Mobile & Desktop) */}
+        <div className="smn-final smn-glass smn-rv max-w-3xl mx-auto">
           <h2>Quick Enquiry</h2>
           <p className="smn-l" style={{ marginBottom: 18 }}>
             Send a brief note in under a minute.
@@ -245,6 +215,36 @@ export function ContactFormClient() {
           <p className="smn-note mt-4" role="status" aria-live="polite">
             {status}
           </p>
+        </div>
+
+        {/* Direct Contact Cards Below Form (Mobile & Desktop) */}
+        <div className="smn-g3" style={{ marginTop: 42 }}>
+          <GlassCard
+            iconKey="mail"
+            title="Email"
+            description={BRAND.email}
+            href={`mailto:${BRAND.email}`}
+            moreText="Send email →"
+          />
+          <GlassCard
+            iconKey="phone"
+            title="Phone"
+            description={BRAND.phone}
+            href={BRAND.phoneHref}
+            moreText="Call directly →"
+          />
+          <GlassCard
+            iconKey="whatsapp"
+            title="WhatsApp"
+            description="Message us directly on WhatsApp"
+            href={BRAND.whatsappUrl}
+            moreText="Open WhatsApp →"
+          />
+          <GlassCard
+            iconKey="pin"
+            title="Location"
+            description={BRAND.location}
+          />
         </div>
       </Section>
     </main>

@@ -65,7 +65,7 @@ export default function HomeClient() {
       <Section
         id="how-we-grow"
         title="From Business Challenges to Measurable Progress."
-        lead="A clear six-step process tailored around your business—not a generic playbook."
+        lead="A clear six-step process tailored around your business, not a generic playbook."
       >
         <MethodologyCycleSection />
         <div className="smn-cta smn-rv">
@@ -153,7 +153,7 @@ export default function HomeClient() {
               </h2>
               <p className="smn-lead" style={{ margin: "0 0 22px", textAlign: "left" }}>
                 Growth OS is our evolving SaaS platform for local visibility and
-                actionable recommendations—starting with Google Business Profile
+                actionable recommendations, starting with Google Business Profile
                 Growth.
               </p>
               <div className="smn-cta" style={{ marginTop: 14, justifyContent: "flex-start" }}>

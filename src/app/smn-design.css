@@ -1140,6 +1140,63 @@ html.dark .smn-st.ok {
   height: 100%;
 }
 
+.smn-hero-aura {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  z-index: 0;
+}
+
+.smn-h-ring {
+  position: absolute;
+  border-radius: 50%;
+  border: 1px dashed rgba(0, 151, 178, 0.22);
+}
+
+.smn-h-r1 {
+  width: min(760px, 92vw);
+  aspect-ratio: 1;
+  animation: smn-spin 46s linear infinite;
+}
+
+.smn-h-r2 {
+  width: min(520px, 68vw);
+  aspect-ratio: 1;
+  border-style: solid;
+  border-color: rgba(0, 151, 178, 0.14);
+  animation: smn-spin 32s linear infinite reverse;
+}
+
+.smn-hero-trio span {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.smn-tdot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--teal);
+  box-shadow: 0 0 0 4px var(--chip);
+  flex-shrink: 0;
+  animation: smn-tdot-pulse 2.4s ease-in-out infinite;
+}
+
+@keyframes smn-tdot-pulse {
+  0%, 100% {
+    transform: scale(1);
+    box-shadow: 0 0 0 3px var(--chip);
+  }
+  50% {
+    transform: scale(1.2);
+    box-shadow: 0 0 0 6px var(--chip);
+  }
+}
+
 .smn-hl {
   position: absolute;
   inset: 0;
@@ -1252,7 +1309,7 @@ html.dark .smn-st.ok {
 
 .smn-stage {
   position: relative;
-  height: 400px;
+  height: 360px;
   margin-top: 20px;
   perspective: 1400px;
 }
@@ -1261,8 +1318,8 @@ html.dark .smn-st.ok {
   position: absolute;
   left: 50%;
   top: 0;
-  width: min(400px, 86vw);
-  margin-left: calc(min(400px, 86vw) / -2);
+  width: var(--cw, 266px);
+  margin-left: calc(var(--cw, 266px) / -2);
   padding: 0;
   overflow: visible;
   transform: translate(
@@ -1278,9 +1335,13 @@ html.dark .smn-st.ok {
   position: relative;
   overflow: hidden;
   cursor: pointer;
-  transform: translateY(calc(var(--o, 0) * 24px * (1 - var(--p, 0))))
-    scale(calc(1 - var(--o, 0) * 0.035 * (1 - var(--p, 0))));
-  transition: transform 0.8s cubic-bezier(0.2, 0.7, 0.2, 1);
+  transform: translateY(calc(var(--o, 0) * 20px * (1 - var(--p, 0))))
+    scale(calc((var(--ds, 1) - (var(--ds, 1) - 1) * var(--p, 0)) - var(--o, 0) * 0.035 * (1 - var(--p, 0))));
+  transition: transform 0.8s cubic-bezier(0.2, 0.7, 0.2, 1), box-shadow 0.35s ease;
+}
+
+.smn-wi:hover {
+  box-shadow: 0 22px 54px var(--glow);
 }
 
 .smn-wi.fl {
@@ -1365,13 +1426,13 @@ html.dark .smn-st.ok {
 }
 
 .smn-wb {
-  padding: 20px;
-  min-height: 200px;
+  padding: 18px;
+  min-height: 175px;
   text-align: center;
 }
 
 .smn-wb h3 {
-  font-size: 18px;
+  font-size: 16.5px;
   margin-bottom: 12px;
 }
 
@@ -1383,19 +1444,37 @@ html.dark .smn-st.ok {
 }
 
 .smn-pl b {
-  padding: 7px 13px;
+  padding: 6px 12px;
   border-radius: 99px;
-  font-size: 12.5px;
+  font-size: 12px;
   font-weight: 500;
   background: var(--chip);
   color: var(--tt);
 }
 
+.smn-pl-live b {
+  animation: smn-pill-glow 4s ease-in-out infinite;
+  animation-delay: calc(var(--i, 0) * 0.55s);
+}
+
+@keyframes smn-pill-glow {
+  0%, 60%, 100% {
+    background: var(--chip);
+    color: var(--tt);
+    transform: translateY(0);
+  }
+  25% {
+    background: var(--btn);
+    color: var(--onteal);
+    transform: translateY(-2px);
+  }
+}
+
 .smn-bars {
   display: flex;
   align-items: flex-end;
-  gap: 9px;
-  height: 96px;
+  gap: 8px;
+  height: 92px;
   margin-top: 6px;
 }
 
@@ -1405,9 +1484,15 @@ html.dark .smn-st.ok {
   background: linear-gradient(var(--teal), #5fd3e6);
 }
 
+.smn-bars-live i {
+  transform-origin: bottom;
+  animation: smn-growy 4.2s ease-in-out infinite;
+  animation-delay: calc(var(--i, 0) * 0.16s);
+}
+
 :root[data-theme="dark"] .smn-bars i,
 html.dark .smn-bars i {
-  box-shadow: 0 0 14px rgba(31, 216, 245, 0.45);
+  box-shadow: 0 0 14px rgba(0, 151, 178, 0.45);
 }
 
 .smn-fun {
@@ -1417,25 +1502,31 @@ html.dark .smn-bars i {
 
 .smn-fun i {
   display: block;
-  height: 26px;
+  height: 24px;
   border-radius: 8px;
   background: var(--chip);
   position: relative;
 }
 
+.smn-fun-live i {
+  transform-origin: left;
+  animation: smn-fillx 4.6s ease-in-out infinite;
+  animation-delay: calc(var(--i, 0) * 0.22s);
+}
+
 .smn-fun i::after {
   content: attr(data-l);
   position: absolute;
-  left: 12px;
-  top: 3px;
-  font: 500 12px Poppins, sans-serif;
+  left: 11px;
+  top: 2px;
+  font: 500 11.5px Poppins, sans-serif;
   font-style: normal;
   color: var(--tt);
 }
 
 .smn-spark {
   width: 100%;
-  height: 96px;
+  height: 92px;
 }
 
 .smn-note {
@@ -1446,22 +1537,45 @@ html.dark .smn-bars i {
 
 @media (max-width: 700px) {
   .smn-stack {
-    height: 140vh;
+    height: auto;
+    min-height: 155vh;
   }
   .smn-sticky {
-    padding-top: 84px;
+    position: sticky;
+    top: 0;
+    height: auto;
+    min-height: 100svh;
+    padding-top: 88px;
+    padding-bottom: 24px;
   }
   .smn-stage {
-    height: 430px;
-    margin-top: 14px;
+    margin-top: 12px;
+  }
+  .smn-tb {
+    padding: 8px 14px;
+    font-size: 11.5px;
   }
   .smn-wb {
-    padding: 16px;
-    min-height: 130px;
+    padding: 12px 14px;
+    min-height: 92px;
+  }
+  .smn-wb h3 {
+    font-size: 15px;
+    margin-bottom: 8px;
   }
   .smn-bars,
   .smn-spark {
-    height: 70px;
+    height: 62px;
+  }
+  .smn-fun {
+    gap: 5px;
+  }
+  .smn-fun i {
+    height: 20px;
+  }
+  .smn-fun i::after {
+    top: 1px;
+    font-size: 10.5px;
   }
 }
 

@@ -24,7 +24,7 @@ export default function IndustriesPage() {
         breadcrumbs={[{ label: "Industries" }]}
         eyebrow="Industries"
         title="Different Industries. Connected Growth Thinking."
-        lead="We adapt our approach to your market, customer behaviour, sales cycle and business objectives—without forcing a generic playbook."
+        lead="We adapt our approach to your market, customer behaviour, sales cycle and business objectives without forcing a generic playbook."
         actions={
           <>
             <PillButton href="/contact" variant="primary">
