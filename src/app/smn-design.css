@@ -1140,63 +1140,6 @@ html.dark .smn-st.ok {
   height: 100%;
 }
 
-.smn-hero-aura {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  display: grid;
-  place-items: center;
-  overflow: hidden;
-  z-index: 0;
-}
-
-.smn-h-ring {
-  position: absolute;
-  border-radius: 50%;
-  border: 1px dashed rgba(0, 151, 178, 0.22);
-}
-
-.smn-h-r1 {
-  width: min(760px, 92vw);
-  aspect-ratio: 1;
-  animation: smn-spin 46s linear infinite;
-}
-
-.smn-h-r2 {
-  width: min(520px, 68vw);
-  aspect-ratio: 1;
-  border-style: solid;
-  border-color: rgba(0, 151, 178, 0.14);
-  animation: smn-spin 32s linear infinite reverse;
-}
-
-.smn-hero-trio span {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-}
-
-.smn-tdot {
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background: var(--teal);
-  box-shadow: 0 0 0 4px var(--chip);
-  flex-shrink: 0;
-  animation: smn-tdot-pulse 2.4s ease-in-out infinite;
-}
-
-@keyframes smn-tdot-pulse {
-  0%, 100% {
-    transform: scale(1);
-    box-shadow: 0 0 0 3px var(--chip);
-  }
-  50% {
-    transform: scale(1.2);
-    box-shadow: 0 0 0 6px var(--chip);
-  }
-}
-
 .smn-hl {
   position: absolute;
   inset: 0;
