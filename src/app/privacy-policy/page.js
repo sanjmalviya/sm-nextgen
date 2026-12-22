@@ -82,12 +82,25 @@ export default function PrivacyPolicyPage() {
             </p>
           </section>
 
-          <section className="space-y-2">
+          <section className="space-y-2.5">
             <h2 className="text-xl font-semibold" style={{ color: "var(--text)" }}>
-              4. Data Protection Contact
+              4. Analytics &amp; Advertising Measurement (Meta &amp; Google Ads)
             </h2>
             <p>
-              SM NextGen · Udaipur, Rajasthan, India · Email: info@smnextgen.com · Phone: +91 70735 38077
+              We use Google Tag Manager, Google Analytics 4 (GA4), Meta Pixel, and the Meta Conversions API (CAPI) to measure website visits, enquiry conversions, and advertising campaign performance. Contact fields (such as email or phone number) submitted on enquiry forms may be cryptographically hashed (SHA-256) server-side for conversion matching and event deduplication. You may manage or block cookies anytime via your browser settings or review our{" "}
+              <Link href="/cookie-policy" style={{ color: "var(--tt)", textDecoration: "underline" }}>
+                Cookie Policy
+              </Link>
+              .
+            </p>
+          </section>
+
+          <section className="space-y-2">
+            <h2 className="text-xl font-semibold" style={{ color: "var(--text)" }}>
+              5. Data Protection Contact
+            </h2>
+            <p>
+              SM NextGen · HPPQ+Q5V, Sunderwas, Ganapati Nagar, Udaipur, Rajasthan 313001, India · Email: info@smnextgen.com · Phone: +91 70735 38077
             </p>
           </section>
         </div>

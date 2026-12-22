@@ -7,6 +7,7 @@ import {
   Section,
 } from "../components/smn/SmnPrimitives";
 import { BRAND, CAPABILITY_PILLARS } from "../lib/smnData";
+import { trackMetaConversion } from "../lib/metaTracking";
 
 export function ContactFormClient() {
   const [form, setForm] = useState({
@@ -58,6 +59,15 @@ export function ContactFormClient() {
   const handleWhatsAppSubmit = (e) => {
     e.preventDefault();
     if (!validate()) return;
+    trackMetaConversion({
+      eventName: "Lead",
+      email: form.email.trim(),
+      phone: form.phone.trim(),
+      customData: {
+        content_name: form.supportArea || "Contact Form",
+        lead_channel: "whatsapp",
+      },
+    });
     const url = `https://wa.me/917073538077?text=${encodeURIComponent(buildMessage())}`;
     const win = window.open(url, "_blank", "noopener,noreferrer");
     setStatus(
@@ -69,6 +79,15 @@ export function ContactFormClient() {
 
   const handleMailSubmit = () => {
     if (!validate()) return;
+    trackMetaConversion({
+      eventName: "Lead",
+      email: form.email.trim(),
+      phone: form.phone.trim(),
+      customData: {
+        content_name: form.supportArea || "Contact Form",
+        lead_channel: "email",
+      },
+    });
     const subject = encodeURIComponent("SM NextGen - Growth Conversation Request");
     const body = encodeURIComponent(buildMessage());
     window.location.href = `mailto:${BRAND.email}?subject=${subject}&body=${body}`;

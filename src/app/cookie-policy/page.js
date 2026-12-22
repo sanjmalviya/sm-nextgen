@@ -45,7 +45,7 @@ export default function CookiePolicyPage() {
                 <b>Preference Storage:</b> Remember light/dark theme settings.
               </li>
               <li>
-                <b>Privacy-Conscious Analytics:</b> Measure aggregate traffic patterns without selling personal identity.
+                <b>Analytics &amp; Advertising Measurement:</b> Google Tag Manager, Google Analytics 4 (GA4), and Meta Pixel cookies (such as <code>_fbp</code> and <code>_fbc</code>) used to measure aggregate traffic, enquiry conversions, and server-side event deduplication via Meta Conversions API.
               </li>
             </ul>
           </section>

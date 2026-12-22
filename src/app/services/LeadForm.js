@@ -1,5 +1,6 @@
 ﻿"use client";
 import { useState } from "react";
+import { trackMetaConversion } from "../lib/metaTracking";
 
 export default function LeadForm({ serviceTitle }) {
   const [name, setName] = useState("");
@@ -9,6 +10,11 @@ export default function LeadForm({ serviceTitle }) {
 
   const handleFormSubmit = (e) => {
     e.preventDefault();
+    trackMetaConversion({
+      eventName: "Lead",
+      phone: phone.trim(),
+      customData: { content_name: serviceTitle || "Service Enquiry", lead_channel: "whatsapp" },
+    });
     setSubmitted(true);
     
     const leadMsg = `*New Strategic Growth Enquiry* 🎯\n\n*Service:* ${serviceTitle}\n*Name:* ${name}\n*Phone:* ${phone}\n*Est. Budget:* ${budget}\n\nPlease audit my requirements and connect.`;
