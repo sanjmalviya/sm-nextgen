@@ -2,6 +2,7 @@
 
 import React, { useState } from "react";
 import Link from "next/link";
+import { Lock } from "lucide-react";
 import { AnimatedDashboard } from "../../components/smn/AnimatedDashboards";
 import { SmnIcon } from "../../components/smn/SmnIcons";
 import {
@@ -22,20 +23,20 @@ import {
 
 const OS_FAQS = [
   {
+    q: "Is an account required before opening Growth OS?",
+    a: "Yes. Every Growth OS workspace, AI Employee, CRM pipeline, and Google Business Profile integration is private and authenticated. Sign in or create an account to access your live workspace.",
+  },
+  {
     q: "Is Growth OS separate from SM NextGen's consulting & agency services?",
-    a: "Yes. Growth Services covers our strategy, marketing, conversion engineering, and automation engagements. Growth OS is our separate proprietary SaaS product initially focused on Google Business Profile visibility workflows.",
+    a: "Yes. Growth Services covers our strategy, marketing, conversion engineering, and automation engagements. Growth OS is our separate proprietary SaaS platform with section-wise AI Employees, live website audits, CRM, and GBP management.",
   },
   {
-    q: "Which Growth OS features are operational vs still in development?",
-    a: "Google Business Profile audits, business profile insights, Growth Score & recommendations, review management, and AI-assisted review reply drafting are operational. Growth Action Tracking is currently in development, and multi-location rollups / scheduled post calendars are planned.",
-  },
-  {
-    q: "Do I have to connect a Google account just to explore the interface?",
-    a: "No. You can launch our interactive demo workspace immediately without signing up, or sign in to connect an authorized business profile via Google OAuth.",
+    q: "How do the AI Employees work across sections?",
+    a: "Inside your signed-in workspace, each department (Overview, Local SEO & Audits, Marketing Studio, CRM & WhatsApp, Reputation & Reviews, Automation Workflows, and Business Intelligence) has a dedicated AI agent powered by live workspace telemetry.",
   },
 ];
 
-export default function PublicLanding({ onOpenAuth, onLaunchDemo }) {
+export default function PublicLanding({ onOpenAuth }) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   return (
@@ -71,10 +72,10 @@ export default function PublicLanding({ onOpenAuth, onLaunchDemo }) {
             </button>
             <button
               type="button"
-              onClick={onLaunchDemo}
+              onClick={() => onOpenAuth("signup")}
               className="smn-btn smn-b1 smn-mini"
             >
-              Launch Demo
+              Create Account
             </button>
             <button
               type="button"
@@ -101,14 +102,14 @@ export default function PublicLanding({ onOpenAuth, onLaunchDemo }) {
               onClick={() => onOpenAuth("login")}
               className="smn-btn smn-b2 mt-2"
             >
-              Sign In
+              Sign In to Growth OS
             </button>
             <button
               type="button"
-              onClick={onLaunchDemo}
+              onClick={() => onOpenAuth("signup")}
               className="smn-btn smn-b1 mt-2"
             >
-              Open Interactive Demo
+              Create Workspace Account
             </button>
           </div>
         )}
@@ -120,51 +121,52 @@ export default function PublicLanding({ onOpenAuth, onLaunchDemo }) {
           breadcrumbs={[
             { label: "Growth OS Product" },
           ]}
-          eyebrow="Separate Software Product · v1.0"
+          eyebrow="Authenticated SaaS Platform · v1.0"
           title="Smarter Business Growth Starts With Better Systems."
-          lead="SM NextGen Growth OS is our evolving SaaS platform designed to help businesses understand local growth opportunities, organize profile workflows, and act clearly, starting with Google Business Profile Growth."
+          lead="SM NextGen Growth OS unifies AI Employees across every department, Google Business Profile audits, live website diagnostics, CRM pipelines, and WhatsApp automation inside your authenticated workspace."
           actions={
             <>
               <button
                 type="button"
-                onClick={onLaunchDemo}
+                onClick={() => onOpenAuth("login")}
                 className="smn-btn smn-b1"
               >
-                Open Interactive Demo
+                <Lock className="w-4 h-4 mr-1.5 inline" />
+                Sign In to Open Growth OS
               </button>
               <button
                 type="button"
-                onClick={() => onOpenAuth("login")}
+                onClick={() => onOpenAuth("signup")}
                 className="smn-btn smn-b2"
               >
-                Sign In / Connect Workspace
+                Create Business Account
               </button>
             </>
           }
           trio={[
-            "Initial Focus: Google Business Profile Growth",
-            "Separate From Growth Services",
-            "Transparent Feature Status",
+            "Real Sign-In Required for Workspace Access",
+            "7 Section-Wise Live AI Employees",
+            "Persistent Database & Google OAuth Sync",
           ]}
         />
 
         {/* Problem Being Solved + Workflow */}
         <Section
-          title="Google Business Profile Growth Engine"
-          lead="Unify profile completeness, reviews, and local actions in one clear score engine."
+          title="Business Growth Operating System"
+          lead="Connect your business workspace to activate live telemetry, AI Employees, and automated growth execution."
         >
           <FlowChips items={GROWTH_OS_WORKFLOW} />
 
           <AnimatedDashboard
             type="growth-os"
-            note="Illustrative diagnostic score model. Sign in or launch the interactive workspace to view real connected Google Business Profile telemetry."
+            note="Product interface preview. Sign in or create a verified workspace account to access real Growth OS tools."
           />
         </Section>
 
-        {/* Feature Availability Matrix: Available vs In Development vs Planned */}
+        {/* Feature Availability Matrix */}
         <Section
-          title="Feature Availability"
-          lead="Clear distinction between live capabilities today, modules under active development, and planned roadmap items."
+          title="Platform Modules"
+          lead="Every workspace module connects to your live database, Google Business Profile telemetry, and Gemini AI agents after sign-in."
         >
           <div className="smn-g3">
             {GROWTH_OS_FEATURES.map((feat) => {
@@ -191,32 +193,8 @@ export default function PublicLanding({ onOpenAuth, onLaunchDemo }) {
           </div>
 
           <p className="smn-stmt smn-rv">
-            Built by SM NextGen. Designed to make local visibility easier to evaluate and manage—without claiming unfinished capabilities as live.
+            Authenticated access only. Your business metrics, CRM leads, audits, and AI workflows remain isolated inside your signed-in workspace.
           </p>
-        </Section>
-
-        {/* Intended Users */}
-        <Section
-          title="Intended Users"
-          lead="Built for teams and businesses that depend on local discovery and customer trust on Google Search & Maps."
-        >
-          <div className="smn-g3">
-            <GlassCard
-              iconKey="building"
-              title="Local & Regional Service Businesses"
-              description="Clinics, hospitality properties, financial consultants, and retail storefronts improving Maps completeness and review response habits."
-            />
-            <GlassCard
-              iconKey="users"
-              title="SME Marketing Owners"
-              description="Business owners who want one clear 24-point audit score instead of guessing why competitors outrank them."
-            />
-            <GlassCard
-              iconKey="layers"
-              title="Growth Advisory Clients"
-              description="Used cleanly alongside SM NextGen’s broader Growth Services when local search is a core acquisition channel."
-            />
-          </div>
         </Section>
 
         <FaqAccordion faqs={OS_FAQS} />
@@ -231,17 +209,17 @@ export default function PublicLanding({ onOpenAuth, onLaunchDemo }) {
               <div className="smn-ic" style={{ marginBottom: 18 }}>
                 <SmnIcon name="bolt" />
               </div>
-              <h2>Try Growth OS or Request Early Workspace Access.</h2>
+              <h2>Sign In or Create Your Growth OS Workspace.</h2>
               <p className="smn-l">
-                Explore the live interactive demo immediately, sign in to connect your Google Business Profile, or message our team to onboard your locations.
+                Access live AI Employees, real-time website & SEO diagnostics, CRM revenue pipeline, and Google Business Profile management behind verified account login.
               </p>
               <div className="smn-cta" style={{ marginTop: 0 }}>
                 <button
                   type="button"
-                  onClick={onLaunchDemo}
+                  onClick={() => onOpenAuth("login")}
                   className="smn-btn smn-b1"
                 >
-                  Launch Interactive Demo
+                  Sign In to Growth OS
                 </button>
                 <button
                   type="button"

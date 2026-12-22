@@ -19,14 +19,13 @@ export async function GET(req) {
         businessId: business.id,
         aiTone: "Professional & Warm",
         primaryGoal: business.primaryGoal || "Get more calls",
-        currency: "USD",
-        notificationEmail: context.user.email
+        currency: "INR",
+        notificationEmail: context.user.email,
       });
     }
 
     return NextResponse.json({ success: true, settings, business });
   } catch (err) {
-    console.error("GET Settings Error:", err);
     return NextResponse.json({ error: "Failed to fetch settings." }, { status: 500 });
   }
 }
@@ -43,9 +42,13 @@ export async function POST(req) {
     }
 
     const body = await req.json();
-    const { bizName, bizPhone, bizAddress, bizWebsite, bizGoal, aiTone, currency } = body;
+    const bizName = body.bizName || body.businessName;
+    const bizPhone = body.bizPhone || body.phone;
+    const bizAddress = body.bizAddress || body.address;
+    const bizWebsite = body.bizWebsite || body.website;
+    const bizGoal = body.bizGoal || body.primaryGoal;
+    const { aiTone, currency } = body;
 
-    // 1. Update business record
     if (bizName || bizPhone || bizAddress || bizWebsite || bizGoal) {
       await db.businesses.updateOne(
         { id: business.id },
@@ -54,12 +57,11 @@ export async function POST(req) {
           ...(bizPhone && { phone: bizPhone.trim() }),
           ...(bizAddress && { address: bizAddress.trim() }),
           ...(bizWebsite && { website: bizWebsite.trim() }),
-          ...(bizGoal && { primaryGoal: bizGoal.trim() })
+          ...(bizGoal && { primaryGoal: bizGoal.trim() }),
         }
       );
     }
 
-    // 2. Update settings record
     let settings = await db.settings.findOne({ businessId: business.id });
     if (settings) {
       settings = await db.settings.updateOne(
@@ -67,7 +69,7 @@ export async function POST(req) {
         {
           ...(aiTone && { aiTone }),
           ...(bizGoal && { primaryGoal: bizGoal }),
-          ...(currency && { currency })
+          ...(currency && { currency }),
         }
       );
     } else {
@@ -75,7 +77,7 @@ export async function POST(req) {
         businessId: business.id,
         aiTone: aiTone || "Professional & Warm",
         primaryGoal: bizGoal || business.primaryGoal,
-        currency: currency || "USD"
+        currency: currency || "INR",
       });
     }
 
@@ -83,12 +85,11 @@ export async function POST(req) {
 
     return NextResponse.json({
       success: true,
-      message: "Settings and business profile saved permanently to database!",
+      message: "Settings and business profile saved to database!",
       settings,
-      business: updatedBiz
+      business: updatedBiz,
     });
   } catch (err) {
-    console.error("POST Settings Error:", err);
     return NextResponse.json({ error: "Failed to update settings." }, { status: 500 });
   }
 }

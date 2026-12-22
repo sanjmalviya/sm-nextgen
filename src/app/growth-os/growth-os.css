@@ -1,0 +1,123 @@
+/* SM NextGen Growth OS — Light Enterprise Design System */
+
+.gos-shell {
+  --gos-cyan: #0097B2;
+  --gos-cyan-hover: #007E96;
+  --gos-cyan-soft: #E6F6F9;
+  --gos-navy: #0B2545;
+  --gos-navy-soft: #EBF0F6;
+  --gos-surface: #F5F9FB;
+  --gos-text: #172B3A;
+  --gos-muted: #718096;
+  --gos-border: #E5EDF1;
+  --gos-success: #16A36A;
+  --gos-warning: #E9A23B;
+  --gos-error: #DC5656;
+
+  background-color: var(--gos-surface);
+  color: var(--gos-text);
+  font-family: "Inter", "Poppins", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+.gos-shell h1,
+.gos-shell h2,
+.gos-shell h3,
+.gos-shell .font-heading {
+  font-family: "Poppins", "Inter", sans-serif;
+}
+
+.gos-eyebrow {
+  font-family: "Montserrat", "Inter", sans-serif;
+  letter-spacing: 0.08em;
+}
+
+.gos-card {
+  background: #ffffff;
+  border: 1px solid #E5EDF1;
+  border-radius: 16px;
+  box-shadow: 0 1px 2px rgba(11, 37, 69, 0.03), 0 8px 24px -16px rgba(11, 37, 69, 0.08);
+  transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.gos-card-hover:hover {
+  border-color: #cde0e9;
+  box-shadow: 0 4px 12px rgba(11, 37, 69, 0.05), 0 14px 28px -16px rgba(0, 151, 178, 0.14);
+}
+
+.gos-nav-item {
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.gos-nav-item.active {
+  background: #E6F6F9;
+  color: #0097B2;
+  font-weight: 600;
+}
+
+.gos-toggle-switch {
+  width: 40px;
+  height: 22px;
+  background: #CBD5E1;
+  border-radius: 999px;
+  position: relative;
+  cursor: pointer;
+  transition: background 0.2s ease;
+  flex-shrink: 0;
+  border: none;
+}
+
+.gos-toggle-switch.on {
+  background: #0097B2;
+}
+
+.gos-toggle-switch::after {
+  content: "";
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: #ffffff;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+  transition: transform 0.2s ease;
+}
+
+.gos-toggle-switch.on::after {
+  transform: translateX(18px);
+}
+
+.gos-view-animate {
+  animation: gosFadeSlide 0.22s ease forwards;
+}
+
+@keyframes gosFadeSlide {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.gos-scrollbar::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+.gos-scrollbar::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.gos-scrollbar::-webkit-scrollbar-thumb {
+  background: #CBD5E1;
+  border-radius: 999px;
+}
+
+.gos-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: #94A3B8;
+}

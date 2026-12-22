@@ -1,7 +1,6 @@
 -- SM NextGen Growth OS — Relational Production PostgreSQL Schema
 -- Compatible with PostgreSQL 14+, Supabase PostgreSQL, Neon Serverless Postgres, AWS RDS
 
--- 1. USERS & IDENTITIES
 CREATE TABLE IF NOT EXISTS users (
   id VARCHAR(64) PRIMARY KEY,
   name VARCHAR(255) NOT NULL,
@@ -11,10 +10,8 @@ CREATE TABLE IF NOT EXISTS users (
   created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
   updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
 );
-
 CREATE INDEX IF NOT EXISTS idx_users_email ON users(email);
 
--- 2. WORKSPACES
 CREATE TABLE IF NOT EXISTS workspaces (
   id VARCHAR(64) PRIMARY KEY,
   name VARCHAR(255) NOT NULL,
@@ -23,10 +20,8 @@ CREATE TABLE IF NOT EXISTS workspaces (
   created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
   updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
 );
-
 CREATE INDEX IF NOT EXISTS idx_workspaces_owner ON workspaces(owner_id);
 
--- 3. WORKSPACE MEMBERS (Many-to-Many Tenant Isolation)
 CREATE TABLE IF NOT EXISTS workspace_members (
   id VARCHAR(64) PRIMARY KEY,
   workspace_id VARCHAR(64) NOT NULL REFERENCES workspaces(id) ON DELETE CASCADE,
@@ -37,10 +32,6 @@ CREATE TABLE IF NOT EXISTS workspace_members (
   CONSTRAINT uq_workspace_member UNIQUE (workspace_id, user_id)
 );
 
-CREATE INDEX IF NOT EXISTS idx_workspace_members_user ON workspace_members(user_id);
-CREATE INDEX IF NOT EXISTS idx_workspace_members_ws ON workspace_members(workspace_id);
-
--- 4. BUSINESS PROFILES
 CREATE TABLE IF NOT EXISTS businesses (
   id VARCHAR(64) PRIMARY KEY,
   workspace_id VARCHAR(64) NOT NULL REFERENCES workspaces(id) ON DELETE CASCADE,
@@ -72,24 +63,18 @@ CREATE TABLE IF NOT EXISTS businesses (
   updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
 );
 
-CREATE INDEX IF NOT EXISTS idx_businesses_workspace ON businesses(workspace_id);
-
--- 5. WORKSPACE & BUSINESS SETTINGS
 CREATE TABLE IF NOT EXISTS settings (
   id VARCHAR(64) PRIMARY KEY,
   business_id VARCHAR(64) NOT NULL REFERENCES businesses(id) ON DELETE CASCADE,
   ai_tone VARCHAR(64) DEFAULT 'Professional & Warm',
   primary_goal VARCHAR(255),
-  currency VARCHAR(16) DEFAULT 'USD',
+  currency VARCHAR(16) DEFAULT 'INR',
   notification_email VARCHAR(255),
   created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
   updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
   CONSTRAINT uq_settings_business UNIQUE (business_id)
 );
 
-CREATE INDEX IF NOT EXISTS idx_settings_business ON settings(business_id);
-
--- 6. PROFILE AUDITS & DIAGNOSTICS
 CREATE TABLE IF NOT EXISTS audits (
   id VARCHAR(64) PRIMARY KEY,
   business_id VARCHAR(64) NOT NULL REFERENCES businesses(id) ON DELETE CASCADE,
@@ -103,9 +88,6 @@ CREATE TABLE IF NOT EXISTS audits (
   updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
 );
 
-CREATE INDEX IF NOT EXISTS idx_audits_business ON audits(business_id);
-
--- 7. ACTION CENTER TASKS
 CREATE TABLE IF NOT EXISTS tasks (
   id VARCHAR(64) PRIMARY KEY,
   business_id VARCHAR(64) NOT NULL REFERENCES businesses(id) ON DELETE CASCADE,
@@ -121,10 +103,6 @@ CREATE TABLE IF NOT EXISTS tasks (
   updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
 );
 
-CREATE INDEX IF NOT EXISTS idx_tasks_business ON tasks(business_id);
-CREATE INDEX IF NOT EXISTS idx_tasks_status ON tasks(status);
-
--- 8. CUSTOMER REVIEWS & AI DRAFTS
 CREATE TABLE IF NOT EXISTS reviews (
   id VARCHAR(64) PRIMARY KEY,
   business_id VARCHAR(64) NOT NULL REFERENCES businesses(id) ON DELETE CASCADE,
@@ -144,77 +122,12 @@ CREATE TABLE IF NOT EXISTS reviews (
   updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
 );
 
-CREATE INDEX IF NOT EXISTS idx_reviews_business ON reviews(business_id);
-CREATE INDEX IF NOT EXISTS idx_reviews_status ON reviews(status);
-
--- 9. DEDICATED VERIFIED GMB REVIEWS REPOSITORY (Zero Fake Data)
-CREATE TABLE IF NOT EXISTS gmb_reviews (
-  id VARCHAR(64) PRIMARY KEY,
-  business_id VARCHAR(64) NOT NULL REFERENCES businesses(id) ON DELETE CASCADE,
-  user_id VARCHAR(64) REFERENCES users(id) ON DELETE SET NULL,
-  google_review_id VARCHAR(255),
-  author_name VARCHAR(255) NOT NULL,
-  author_photo_url TEXT,
-  rating INTEGER NOT NULL CHECK (rating >= 1 AND rating <= 5),
-  review_text TEXT NOT NULL,
-  review_date VARCHAR(64),
-  sentiment VARCHAR(32) NOT NULL DEFAULT 'POSITIVE',
-  theme VARCHAR(128),
-  status VARCHAR(32) NOT NULL DEFAULT 'UNANSWERED',
-  response_text TEXT,
-  response_published_at TIMESTAMPTZ,
-  source VARCHAR(64) DEFAULT 'google_sync',
-  is_verified BOOLEAN NOT NULL DEFAULT true,
-  ai_drafts JSONB DEFAULT '{}'::jsonb,
-  created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
-  updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
-);
-
-CREATE INDEX IF NOT EXISTS idx_gmb_reviews_biz ON gmb_reviews(business_id);
-CREATE INDEX IF NOT EXISTS idx_gmb_reviews_rating ON gmb_reviews(rating);
-CREATE INDEX IF NOT EXISTS idx_gmb_reviews_status ON gmb_reviews(status);
-
--- 10. GMB PERFORMANCE TELEMETRY
-CREATE TABLE IF NOT EXISTS gmb_telemetry (
-  id VARCHAR(64) PRIMARY KEY,
-  business_id VARCHAR(64) NOT NULL REFERENCES businesses(id) ON DELETE CASCADE,
-  date DATE NOT NULL,
-  search_impressions INTEGER NOT NULL DEFAULT 0,
-  maps_impressions INTEGER NOT NULL DEFAULT 0,
-  website_clicks INTEGER NOT NULL DEFAULT 0,
-  call_clicks INTEGER NOT NULL DEFAULT 0,
-  direction_requests INTEGER NOT NULL DEFAULT 0,
-  bookings INTEGER NOT NULL DEFAULT 0,
-  rating NUMERIC(2,1) DEFAULT 5.0,
-  total_reviews INTEGER NOT NULL DEFAULT 0,
-  created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
-  updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
-  CONSTRAINT uq_gmb_telemetry_biz_date UNIQUE (business_id, date)
-);
-
-CREATE INDEX IF NOT EXISTS idx_gmb_telemetry_biz ON gmb_telemetry(business_id);
-CREATE INDEX IF NOT EXISTS idx_gmb_telemetry_date ON gmb_telemetry(date);
-
--- 11. PASSWORD RESET TOKENS
-CREATE TABLE IF NOT EXISTS password_resets (
-  id VARCHAR(64) PRIMARY KEY,
-  user_id VARCHAR(64) NOT NULL REFERENCES users(id) ON DELETE CASCADE,
-  email VARCHAR(255) NOT NULL,
-  token VARCHAR(255) NOT NULL UNIQUE,
-  expires_at TIMESTAMPTZ NOT NULL,
-  used BOOLEAN NOT NULL DEFAULT false,
-  created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
-);
-
-CREATE INDEX IF NOT EXISTS idx_password_resets_token ON password_resets(token);
-CREATE INDEX IF NOT EXISTS idx_password_resets_email ON password_resets(email);
-
--- 12. GOOGLE UPDATES & POSTS
 CREATE TABLE IF NOT EXISTS posts (
   id VARCHAR(64) PRIMARY KEY,
   business_id VARCHAR(64) NOT NULL REFERENCES businesses(id) ON DELETE CASCADE,
   title VARCHAR(255),
   content TEXT NOT NULL,
+  platform VARCHAR(64) DEFAULT 'Google Business Post',
   cta VARCHAR(64) DEFAULT 'Call Now',
   cta_url TEXT,
   status VARCHAR(32) NOT NULL DEFAULT 'DRAFT',
@@ -224,9 +137,6 @@ CREATE TABLE IF NOT EXISTS posts (
   updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
 );
 
-CREATE INDEX IF NOT EXISTS idx_posts_business ON posts(business_id);
-
--- 13. EXTERNAL INTEGRATIONS & OAUTH TOKENS
 CREATE TABLE IF NOT EXISTS integrations (
   id VARCHAR(64) PRIMARY KEY,
   workspace_id VARCHAR(64) NOT NULL REFERENCES workspaces(id) ON DELETE CASCADE,
@@ -245,4 +155,233 @@ CREATE TABLE IF NOT EXISTS integrations (
   updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
 );
 
-CREATE INDEX IF NOT EXISTS idx_integrations_ws ON integrations(workspace_id);
+CREATE TABLE IF NOT EXISTS leads (
+  id VARCHAR(64) PRIMARY KEY,
+  business_id VARCHAR(64) NOT NULL REFERENCES businesses(id) ON DELETE CASCADE,
+  name VARCHAR(255) NOT NULL,
+  phone VARCHAR(64),
+  email VARCHAR(255),
+  source VARCHAR(64) DEFAULT 'Website Form',
+  stage VARCHAR(64) DEFAULT 'New Lead',
+  value NUMERIC(12,2) DEFAULT 0,
+  note TEXT,
+  follow_up VARCHAR(128),
+  ai_score INTEGER DEFAULT 70,
+  created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+  updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);
+
+CREATE TABLE IF NOT EXISTS campaigns (
+  id VARCHAR(64) PRIMARY KEY,
+  business_id VARCHAR(64) NOT NULL REFERENCES businesses(id) ON DELETE CASCADE,
+  name VARCHAR(255) NOT NULL,
+  channel VARCHAR(64) DEFAULT 'Meta Ads',
+  status VARCHAR(32) DEFAULT 'Active',
+  spend NUMERIC(12,2) DEFAULT 0,
+  leads INTEGER DEFAULT 0,
+  revenue NUMERIC(12,2) DEFAULT 0,
+  cpl NUMERIC(12,2) DEFAULT 0,
+  roas VARCHAR(32) DEFAULT '0x',
+  created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+  updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);
+
+CREATE TABLE IF NOT EXISTS keywords (
+  id VARCHAR(64) PRIMARY KEY,
+  business_id VARCHAR(64) NOT NULL REFERENCES businesses(id) ON DELETE CASCADE,
+  term VARCHAR(255) NOT NULL,
+  rank INTEGER DEFAULT 10,
+  change INTEGER DEFAULT 0,
+  volume INTEGER DEFAULT 500,
+  difficulty VARCHAR(32) DEFAULT 'Medium',
+  ai_advice TEXT,
+  created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+  updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);
+
+CREATE TABLE IF NOT EXISTS competitors (
+  id VARCHAR(64) PRIMARY KEY,
+  business_id VARCHAR(64) NOT NULL REFERENCES businesses(id) ON DELETE CASCADE,
+  name VARCHAR(255) NOT NULL,
+  rating NUMERIC(2,1) DEFAULT 4.5,
+  reviews INTEGER DEFAULT 0,
+  posts_per_mo INTEGER DEFAULT 2,
+  speed VARCHAR(32) DEFAULT '70/100',
+  share VARCHAR(32) DEFAULT '25%',
+  notes TEXT,
+  created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+  updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);
+
+CREATE TABLE IF NOT EXISTS ai_employees (
+  id VARCHAR(64) PRIMARY KEY,
+  business_id VARCHAR(64) NOT NULL REFERENCES businesses(id) ON DELETE CASCADE,
+  agent_key VARCHAR(64) NOT NULL,
+  name VARCHAR(128) NOT NULL,
+  role VARCHAR(128) NOT NULL,
+  section VARCHAR(64) NOT NULL,
+  status VARCHAR(32) DEFAULT 'Active',
+  instructions TEXT,
+  tasks_done INTEGER DEFAULT 0,
+  last_run_at TIMESTAMPTZ,
+  last_output TEXT,
+  created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+  updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);
+
+CREATE TABLE IF NOT EXISTS agent_runs (
+  id VARCHAR(64) PRIMARY KEY,
+  business_id VARCHAR(64) NOT NULL REFERENCES businesses(id) ON DELETE CASCADE,
+  agent_key VARCHAR(64) NOT NULL,
+  employee_name VARCHAR(128) NOT NULL,
+  prompt TEXT,
+  output TEXT NOT NULL,
+  source VARCHAR(64) DEFAULT 'gemini-ai',
+  status VARCHAR(32) DEFAULT 'COMPLETED',
+  created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+  updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);
+
+CREATE TABLE IF NOT EXISTS workflows (
+  id VARCHAR(64) PRIMARY KEY,
+  business_id VARCHAR(64) NOT NULL REFERENCES businesses(id) ON DELETE CASCADE,
+  name VARCHAR(255) NOT NULL,
+  steps JSONB NOT NULL DEFAULT '[]'::jsonb,
+  active BOOLEAN DEFAULT true,
+  runs INTEGER DEFAULT 0,
+  last_run_at TIMESTAMPTZ,
+  created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+  updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);
+
+CREATE TABLE IF NOT EXISTS notifications (
+  id VARCHAR(64) PRIMARY KEY,
+  business_id VARCHAR(64) NOT NULL REFERENCES businesses(id) ON DELETE CASCADE,
+  title VARCHAR(255) NOT NULL,
+  body TEXT NOT NULL,
+  unread BOOLEAN DEFAULT true,
+  target_nav VARCHAR(64) DEFAULT 'dashboard',
+  created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+  updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);
+
+-- AI WORKFORCE TABLES
+CREATE TABLE IF NOT EXISTS ai_provider_configs (
+  id VARCHAR(64) PRIMARY KEY,
+  workspace_id VARCHAR(64) NOT NULL REFERENCES workspaces(id) ON DELETE CASCADE,
+  preferred_provider VARCHAR(32) DEFAULT 'gemini',
+  fallback_enabled BOOLEAN DEFAULT true,
+  fallback_provider VARCHAR(32) DEFAULT 'openai',
+  monthly_token_budget INTEGER DEFAULT 2000000,
+  monthly_cost_cap_usd NUMERIC(10,2) DEFAULT 25.00,
+  max_task_duration_ms INTEGER DEFAULT 25000,
+  retry_count INTEGER DEFAULT 1,
+  models_enabled JSONB DEFAULT '{}'::jsonb,
+  task_routing JSONB DEFAULT '{}'::jsonb,
+  gemini_api_key_enc TEXT,
+  openai_api_key_enc TEXT,
+  gemini_key_hint VARCHAR(64),
+  openai_key_hint VARCHAR(64),
+  created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+  updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);
+
+CREATE TABLE IF NOT EXISTS ai_tasks (
+  id VARCHAR(64) PRIMARY KEY,
+  workspace_id VARCHAR(64) NOT NULL REFERENCES workspaces(id) ON DELETE CASCADE,
+  business_id VARCHAR(64) NOT NULL REFERENCES businesses(id) ON DELETE CASCADE,
+  orchestration_id VARCHAR(64),
+  employee_key VARCHAR(64) NOT NULL,
+  employee_name VARCHAR(128) NOT NULL,
+  department VARCHAR(64),
+  title VARCHAR(255) NOT NULL,
+  description TEXT,
+  priority VARCHAR(32) DEFAULT 'Medium',
+  deadline VARCHAR(64),
+  status VARCHAR(32) DEFAULT 'Pending',
+  expected_output TEXT,
+  actual_output TEXT,
+  execution_logs JSONB DEFAULT '[]'::jsonb,
+  approval_required BOOLEAN DEFAULT false,
+  approval_id VARCHAR(64),
+  idempotency_key VARCHAR(128),
+  created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+  updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);
+
+CREATE TABLE IF NOT EXISTS ai_approvals (
+  id VARCHAR(64) PRIMARY KEY,
+  workspace_id VARCHAR(64) NOT NULL REFERENCES workspaces(id) ON DELETE CASCADE,
+  business_id VARCHAR(64) NOT NULL REFERENCES businesses(id) ON DELETE CASCADE,
+  task_id VARCHAR(64),
+  employee_key VARCHAR(64),
+  employee_name VARCHAR(128),
+  action_type VARCHAR(64) NOT NULL,
+  title VARCHAR(255) NOT NULL,
+  summary TEXT,
+  payload JSONB DEFAULT '{}'::jsonb,
+  status VARCHAR(32) DEFAULT 'Pending Approval',
+  reviewer_name VARCHAR(128),
+  reviewer_email VARCHAR(255),
+  review_note TEXT,
+  reviewed_at TIMESTAMPTZ,
+  executed_at TIMESTAMPTZ,
+  created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+  updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);
+
+CREATE TABLE IF NOT EXISTS ai_approval_policies (
+  id VARCHAR(64) PRIMARY KEY,
+  workspace_id VARCHAR(64) NOT NULL REFERENCES workspaces(id) ON DELETE CASCADE,
+  rules JSONB NOT NULL DEFAULT '{}'::jsonb,
+  created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+  updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);
+
+CREATE TABLE IF NOT EXISTS ai_memory (
+  id VARCHAR(64) PRIMARY KEY,
+  workspace_id VARCHAR(64) NOT NULL REFERENCES workspaces(id) ON DELETE CASCADE,
+  business_id VARCHAR(64) REFERENCES businesses(id) ON DELETE CASCADE,
+  employee_key VARCHAR(64),
+  scope VARCHAR(32) DEFAULT 'shared',
+  category VARCHAR(64) NOT NULL,
+  title VARCHAR(255) NOT NULL,
+  content TEXT NOT NULL,
+  created_by VARCHAR(128),
+  created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+  updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);
+
+CREATE TABLE IF NOT EXISTS ai_usage_logs (
+  id VARCHAR(64) PRIMARY KEY,
+  workspace_id VARCHAR(64) NOT NULL REFERENCES workspaces(id) ON DELETE CASCADE,
+  business_id VARCHAR(64),
+  employee_id VARCHAR(64),
+  employee_key VARCHAR(64),
+  employee_name VARCHAR(128),
+  provider VARCHAR(32),
+  model VARCHAR(64),
+  task_category VARCHAR(64),
+  prompt_tokens INTEGER DEFAULT 0,
+  completion_tokens INTEGER DEFAULT 0,
+  total_tokens INTEGER DEFAULT 0,
+  estimated_cost_usd NUMERIC(10,6) DEFAULT 0,
+  latency_ms INTEGER DEFAULT 0,
+  status VARCHAR(32) DEFAULT 'SUCCESS',
+  created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+  updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);
+
+CREATE TABLE IF NOT EXISTS ai_orchestrations (
+  id VARCHAR(64) PRIMARY KEY,
+  workspace_id VARCHAR(64) NOT NULL REFERENCES workspaces(id) ON DELETE CASCADE,
+  business_id VARCHAR(64) NOT NULL REFERENCES businesses(id) ON DELETE CASCADE,
+  instruction TEXT NOT NULL,
+  status VARCHAR(32) DEFAULT 'Running',
+  plan JSONB DEFAULT '[]'::jsonb,
+  unified_brief TEXT,
+  task_ids JSONB DEFAULT '[]'::jsonb,
+  created_by VARCHAR(255),
+  created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+  updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);

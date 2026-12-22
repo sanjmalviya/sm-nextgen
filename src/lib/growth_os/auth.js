@@ -168,11 +168,17 @@ export async function getWorkspaceContext(req) {
   };
 }
 
-export function setSessionCookie(response, token) {
-  const isProduction = process.env.NODE_ENV === "production";
+export function setSessionCookie(response, token, req = null) {
+  const isVercelHttps = process.env.VERCEL === "1" || process.env.FORCE_SECURE_COOKIE === "true";
+  const reqHttps = Boolean(
+    req &&
+      (req.headers?.get?.("x-forwarded-proto") === "https" ||
+        String(req.url || "").startsWith("https://"))
+  );
+  const isSecure = isVercelHttps || reqHttps;
   response.cookies.set(COOKIE_NAME, token, {
     httpOnly: true,
-    secure: isProduction,
+    secure: isSecure,
     sameSite: "lax",
     path: "/",
     maxAge: 30 * 24 * 60 * 60 // 30 days
@@ -180,10 +186,16 @@ export function setSessionCookie(response, token) {
   return response;
 }
 
-export function clearSessionCookie(response) {
+export function clearSessionCookie(response, req = null) {
+  const isVercelHttps = process.env.VERCEL === "1" || process.env.FORCE_SECURE_COOKIE === "true";
+  const reqHttps = Boolean(
+    req &&
+      (req.headers?.get?.("x-forwarded-proto") === "https" ||
+        String(req.url || "").startsWith("https://"))
+  );
   response.cookies.set(COOKIE_NAME, "", {
     httpOnly: true,
-    secure: process.env.NODE_ENV === "production",
+    secure: isVercelHttps || reqHttps,
     sameSite: "lax",
     path: "/",
     maxAge: 0
